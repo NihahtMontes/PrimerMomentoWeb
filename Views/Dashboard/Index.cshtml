@@ -1,0 +1,66 @@
+﻿@using System.Text.Json
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="mb-4">📊 Panel de Administración</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card text-white bg-primary mb-3 text-center">
+            <div class="card-body">
+                <h5>Total Productos</h5>
+                <h2>@ViewBag.TotalProductos</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-success mb-3 text-center">
+            <div class="card-body">
+                <h5>Usuarios</h5>
+                <h2>@ViewBag.TotalUsuarios</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-white bg-warning mb-3 text-center">
+            <div class="card-body">
+                <h5>Cotizaciones</h5>
+                <h2>@ViewBag.TotalCotizaciones</h2>
+            </div>
+        </div>
+    </div>
+
+    <a class="btn btn-danger mb-3"
+       asp-controller="Reportes"
+       asp-action="ProductosMasCotizados">
+        📄 Descargar PDF
+    </a>
+
+</div>
+
+<!-- 🔥 GRÁFICO -->
+<canvas id="graficoCotizaciones"></canvas>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        var ctx = document.getElementById('graficoCotizaciones').getContext('2d');
+
+        var grafico = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(JsonSerializer.Serialize(ViewBag.Meses)),
+                datasets: [{
+                    label: 'Cotizaciones por mes',
+                    data: @Html.Raw(JsonSerializer.Serialize(ViewBag.Cantidades))
+                }]
+            }
+        });
+    </script>
+}

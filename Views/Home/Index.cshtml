@@ -1,0 +1,61 @@
+﻿@model IEnumerable<Producto>
+
+<h2 class="mb-4">🛠️ Catálogo de Productos</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="row">
+
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+
+                    <h5 class="card-title">@item.Nombre</h5>
+
+                    <p class="card-text">
+                        @item.Descripcion
+                    </p>
+
+                    <p><strong>Precio:</strong> @item.Precio Bs.</p>
+                    <p><strong>Stock:</strong> @item.Stock</p>
+
+                    <!-- 🔥 BOTÓN DINÁMICO -->
+                    @if (User.Identity.IsAuthenticated && User.IsInRole("Cliente"))
+                    {
+                        <a class="btn btn-success w-100"
+                           asp-controller="Carrito"
+                           asp-action="Agregar"
+                           asp-route-id="@item.Id">
+                            🛒 Agregar al carrito
+                        </a>
+                    }
+                    else if (!User.Identity.IsAuthenticated)
+                    {
+                        <a class="btn btn-warning w-100"
+                           asp-controller="Account"
+                           asp-action="Login">
+                            Inicia sesión para comprar
+                        </a>
+                    }
+                    else if (User.IsInRole("Administrador"))
+                    {
+                        <span class="text-muted">
+                            Solo gestión de productos
+                        </span>
+                    }
+
+                </div>
+            </div>
+
+        </div>
+    }
+
+</div>

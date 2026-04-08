@@ -1,0 +1,65 @@
+﻿
+/* 🔹 GENERAL */
+body {
+    background-color: #f5f7fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 🔹 NAVBAR */
+.navbar {
+    border-radius: 0 0 12px 12px;
+}
+
+/* 🔹 CARDS (PRODUCTOS) */
+.card {
+    border-radius: 15px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+    }
+
+/* 🔹 BOTONES */
+.btn {
+    border-radius: 10px;
+}
+
+/* 🔹 TITULOS */
+h2 {
+    font-weight: bold;
+    color: #333;
+}
+
+/* 🔹 TABLAS */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* 🔹 ALERTAS */
+.alert {
+    border-radius: 10px;
+}
+
+/* 🔹 FOOTER */
+footer {
+    background-color: #222;
+    color: white;
+}
+
+/* 🔹 INPUTS */
+input.form-control {
+    border-radius: 8px;
+}
+
+/* 🔹 CARRITO */
+.table td {
+    vertical-align: middle;
+}
+
+/* 🔹 BOTÓN WHATSAPP */
+.btn-success {
+    font-weight: bold;
+}

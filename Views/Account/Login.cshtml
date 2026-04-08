@@ -1,0 +1,13 @@
+﻿@model LoginViewModel
+
+<h2>Login</h2>
+
+<form asp-action="Login">
+    <input asp-for="Email" placeholder="Email" />
+    <span asp-validation-for="Email"></span>
+
+    <input asp-for="Password" type="password" placeholder="Contraseña" />
+    <span asp-validation-for="Password"></span>
+
+    <button type="submit">Ingresar</button>
+</form>

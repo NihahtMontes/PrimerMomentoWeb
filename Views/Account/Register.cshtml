@@ -1,0 +1,19 @@
+﻿@model RegisterViewModel
+
+<h2>Registro</h2>
+
+<form asp-action="Register">
+    <input asp-for="NombreCompleto" placeholder="Nombre completo" />
+    <span asp-validation-for="NombreCompleto"></span>
+
+    <input asp-for="Email" placeholder="Email" />
+    <span asp-validation-for="Email"></span>
+
+    <input asp-for="Password" type="password" placeholder="Contraseña" />
+    <span asp-validation-for="Password"></span>
+
+    <input asp-for="ConfirmPassword" type="password" placeholder="Confirmar contraseña" />
+    <span asp-validation-for="ConfirmPassword"></span>
+
+    <button type="submit">Registrarse</button>
+</form>

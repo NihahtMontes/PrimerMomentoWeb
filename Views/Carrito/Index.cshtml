@@ -1,0 +1,30 @@
+﻿@model List<CarritoItem>
+
+<h2>🛒 Mi Carrito</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Producto.Nombre</td>
+                <td>@item.Producto.Precio.ToString("0.00") Bs.</td>
+                <td>@item.Cantidad</td>
+                <td>@item.Subtotal.ToString("0.00") Bs.</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4>
+    Total:
+    @Model.Sum(x => x.Subtotal).ToString("0.00") Bs.
+</h4>

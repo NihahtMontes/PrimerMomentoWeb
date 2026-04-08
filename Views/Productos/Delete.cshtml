@@ -1,0 +1,11 @@
+﻿@model Producto
+
+<h2>Eliminar Producto</h2>
+
+<p>¿Seguro que quieres eliminar <strong>@Model.Nombre</strong>?</p>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

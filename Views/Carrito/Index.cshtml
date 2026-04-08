@@ -2,29 +2,65 @@
 
 <h2>🛒 Mi Carrito</h2>
 
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>Producto</th>
-            <th>Precio</th>
-            <th>Cantidad</th>
-            <th>Subtotal</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        El carrito está vacío
+    </div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
             <tr>
-                <td>@item.Producto.Nombre</td>
-                <td>@item.Producto.Precio.ToString("0.00") Bs.</td>
-                <td>@item.Cantidad</td>
-                <td>@item.Subtotal.ToString("0.00") Bs.</td>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th></th>
             </tr>
-        }
-    </tbody>
-</table>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Producto.Nombre</td>
+                    <td>@item.Producto.Precio.ToString("0.00") Bs.</td>
 
-<h4>
-    Total:
-    @Model.Sum(x => x.Subtotal).ToString("0.00") Bs.
-</h4>
+                    <td>
+                        <form asp-action="Actualizar" method="post" class="d-flex">
+                            <input type="hidden" name="itemId" value="@item.Id" />
+
+                            <input type="number"
+                                   name="cantidad"
+                                   value="@item.Cantidad"
+                                   min="1"
+                                   class="form-control me-2" />
+
+                            <button class="btn btn-primary">✔</button>
+                        </form>
+                    </td>
+
+                    <td>@(item.Producto.Precio* item.Cantidad) Bs.</td>
+
+                    <td>
+                        <a asp-action="Eliminar"
+                           asp-route-id="@item.Id"
+                           class="btn btn-danger">
+                            ❌
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4>
+        Total:
+        @Model.Sum(x => x.Producto.Precio * x.Cantidad).ToString("0.00") Bs.
+    </h4>
+
+    <a asp-action="Finalizar" class="btn btn-success">
+        📲 Enviar a WhatsApp
+    </a>
+}

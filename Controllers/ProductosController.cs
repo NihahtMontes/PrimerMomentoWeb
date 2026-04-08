@@ -16,14 +16,8 @@ public class ProductosController : Controller
     // 🔹 LISTA
     public async Task<IActionResult> Index()
     {
-        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-        var items = await _context.CarritoItems
-            .Include(c => c.Producto)
-            .Where(c => c.UsuarioId == userId)
-            .ToListAsync();
-
-        return View(items); // ✅ ahora coincide
+        var productos = await _context.Productos.ToListAsync();
+        return View(productos);
     }
     // 🔹 CREAR
     public IActionResult Create()
